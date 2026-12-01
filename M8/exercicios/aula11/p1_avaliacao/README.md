@@ -6,7 +6,7 @@ modelo.
 
 ## Passos
 
-1. Rode a prática antes de escrever nada, de dentro da pasta `M8`:
+1. Rode a prática antes de iniciar, de dentro da pasta `M8`:
 
    ```bash
    python -m pytest exercicios/aula11/p1_avaliacao
