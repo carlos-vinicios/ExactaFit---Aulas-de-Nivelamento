@@ -14,6 +14,8 @@ M8/
 ├── testes/                os testes de exemplo das aulas (rodam com python -m pytest)
 │   ├── fabricas.py        objetos do domínio prontos para os testes (Aula 12)
 │   └── dubles.py          o BancoFalso, dublê do acesso a dados (Aula 11)
+├── ferramentas/
+│   └── carga.py           o teste de carga com o Locust (Aula 12)
 ├── conftest.py            as fixtures: banco_falso, banco e cliente
 ├── pytest.ini             a configuração do pytest
 └── exercicios/            as práticas e os desafios
@@ -88,6 +90,23 @@ Sempre de dentro da pasta `M8`:
 - **`testes/dubles.py`**: o `BancoFalso`, com as listas espiãs `notas_gravadas`, `inseridas` e
   `apagadas`.
 
+## Teste de carga (Aula 12)
+
+O `ferramentas/carga.py` simula usuários consultando boletins e relatórios ao mesmo tempo, com o
+Locust. O pacote não está no `requirements-dev.txt`; instale só para esta demonstração:
+
+```bash
+pip install locust
+python ../M4/ferramentas/criar_banco.py escola.db     # se ainda não tiver o banco
+uvicorn secretaria.api.app:app                        # terminal 1
+locust -f ferramentas/carga.py --headless -u 50 -r 10 -t 30s --host http://127.0.0.1:8000   # terminal 2
+```
+
+`-u` é o número de usuários, `-r` quantos entram por segundo e `-t` a duração. Sem `--headless`, o
+Locust abre uma página em http://localhost:8089 com gráficos. Os usuários só fazem leituras: o
+banco não muda. O resultado mostra, para cada rota, os pedidos, as falhas, o tempo de resposta
+(mediana e percentis, como o p95) e os pedidos por segundo.
+
 ## Práticas
 
 Cada arquivo de prática traz os testes já com nome e docstring, e o corpo `pytest.fail("TODO ...")`.
@@ -115,3 +134,4 @@ Para conferir estilo e tipos: `ruff check .` e `mypy --strict secretaria`.
 - pytest, monkeypatch: https://docs.pytest.org/en/stable/how-to/monkeypatch.html
 - FastAPI, testes: https://fastapi.tiangolo.com/pt/tutorial/testing/
 - unittest.mock: https://docs.python.org/pt-br/3/library/unittest.mock.html
+- Locust, primeiro teste: https://docs.locust.io/en/stable/quickstart.html
