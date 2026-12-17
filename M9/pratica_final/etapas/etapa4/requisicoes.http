@@ -1,0 +1,39 @@
+# Etapa 4: as regras do manager, pela API.
+# Antes: pare o servidor, apague o imobiliaria.db e suba de novo, de dentro da pasta pratica_final:
+#   uvicorn imobiliaria.api:app --reload
+# Depois, clique em "Send Request" em cada pedido, na ordem.
+
+@api = http://127.0.0.1:8000
+
+### 1. Cadastrar uma casa (201)
+POST {{api}}/imoveis
+Content-Type: application/json
+
+{"endereco": "Rua das Flores, 10", "tipo": "casa", "preco": 350000}
+
+### 2. Vender a casa (200)
+POST {{api}}/imoveis/1/venda
+Content-Type: application/json
+
+{"valor": 340000}
+
+### 3. Vender de novo (409)
+POST {{api}}/imoveis/1/venda
+Content-Type: application/json
+
+{"valor": 300000}
+
+### 4. Remover o imóvel vendido (409)
+DELETE {{api}}/imoveis/1
+
+### 5. O imóvel vendido continua lá, com o valor da primeira venda (200)
+GET {{api}}/imoveis/1
+
+### 6. Cadastrar um terreno (201)
+POST {{api}}/imoveis
+Content-Type: application/json
+
+{"endereco": "Estrada do Sol, km 3", "tipo": "terreno", "preco": 120000}
+
+### 7. Remover o terreno, que não foi vendido (204)
+DELETE {{api}}/imoveis/2

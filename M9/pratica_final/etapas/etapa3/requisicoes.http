@@ -1,0 +1,51 @@
+# Etapa 3: pedidos para conferir a API.
+# Antes: pare o servidor, apague o imobiliaria.db e suba de novo, de dentro da pasta pratica_final:
+#   uvicorn imobiliaria.api:app --reload
+# Depois, clique em "Send Request" em cada pedido, na ordem.
+
+@api = http://127.0.0.1:8000
+
+### 1. Cadastrar uma casa (201)
+POST {{api}}/imoveis
+Content-Type: application/json
+
+{"endereco": "Rua das Flores, 10", "tipo": "casa", "preco": 350000}
+
+### 2. Cadastrar um apartamento (201)
+POST {{api}}/imoveis
+Content-Type: application/json
+
+{"endereco": "Av. Brasil, 200, ap 31", "tipo": "apartamento", "preco": 420000}
+
+### 3. Listar (200)
+GET {{api}}/imoveis
+
+### 4. Consultar o imóvel 1 (200)
+GET {{api}}/imoveis/1
+
+### 5. Consultar um imóvel que não existe (404)
+GET {{api}}/imoveis/99
+
+### 6. Atualizar o imóvel 1 (200)
+PUT {{api}}/imoveis/1
+Content-Type: application/json
+
+{"endereco": "Rua das Flores, 12", "tipo": "casa", "preco": 365000}
+
+### 7. Cadastro fora do formato (422)
+POST {{api}}/imoveis
+Content-Type: application/json
+
+{"endereco": "Rua", "tipo": "castelo", "preco": -1}
+
+### 8. Registrar a venda do imóvel 2 (200)
+POST {{api}}/imoveis/2/venda
+Content-Type: application/json
+
+{"valor": 410000}
+
+### 9. Remover o imóvel 1 (204)
+DELETE {{api}}/imoveis/1
+
+### 10. Consultar o imóvel removido (404)
+GET {{api}}/imoveis/1
